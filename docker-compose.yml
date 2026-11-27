@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    ports:
+      - "4000:4000"
+    volumes:
+      - factory_data:/app/data
+    environment:
+      - PORT=4000
+      - DB_PATH=/app/data/factory.db
+      - JWT_SECRET=cauvery-crunch-prod-secret-change-me
+
+volumes:
+  factory_data:
