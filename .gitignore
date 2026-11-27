@@ -9,3 +9,4 @@ server/data/*.db*
 .env
 .DS_Store
 coverage/
+*.tsbuildinfo
