@@ -459,9 +459,9 @@ export const ProductionPortal: React.FC<Props> = ({ lang }) => {
           <div className="lg:col-span-7 space-y-4">
             {runs.map((run) => {
               const cf = completeForm[run.id] || {
-                goodPackets: '188',
-                damagedPouches: '6',
-                cartonsUsed: '9',
+                goodPackets: String(run.planned_yield_milli / 1000),
+                damagedPouches: '0',
+                cartonsUsed: String(Math.floor(run.planned_yield_milli / 1000 / 20)),
               };
               const oh = ohForm[run.id] || {
                 labourInr: '1200',
