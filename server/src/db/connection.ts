@@ -24,7 +24,9 @@ export function createDatabase(dbPath: string = resolveDbPath()): DatabaseSync {
   db.exec('PRAGMA foreign_keys = ON;');
   db.exec('PRAGMA busy_timeout = 5000;');
 
-  const schemaPath = path.resolve(__dirname, 'schema.sql');
+  const candidateA = path.resolve(__dirname, 'schema.sql');
+  const candidateB = path.resolve(__dirname, '../../src/db/schema.sql');
+  const schemaPath = fs.existsSync(candidateA) ? candidateA : candidateB;
   const schemaSql = fs.readFileSync(schemaPath, 'utf-8');
   db.exec(schemaSql);
   return db;

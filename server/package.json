@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch --no-warnings src/index.ts",
-    "build": "tsc",
+    "build": "tsc && node -e \"require('node:fs').copyFileSync('src/db/schema.sql', 'dist/db/schema.sql')\"",
     "start": "node --no-warnings dist/index.js",
     "seed": "tsx --no-warnings src/db/seed.ts",
     "test": "tsx --no-warnings --test tests/*.test.ts"
